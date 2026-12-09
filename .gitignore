@@ -4,3 +4,6 @@ Thumbs.db
 # Packaged deliverable (large; regenerate with zip)
 vertex-website.zip
 *.zip
+
+# WordPress theme build artifact (regenerable)
+wp-theme/*.zip
