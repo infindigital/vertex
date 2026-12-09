@@ -140,6 +140,15 @@ function vls_excerpt_more( $more ) {
 add_filter( 'excerpt_more', 'vls_excerpt_more' );
 
 /**
+ * Load Customizer settings and (when active) WooCommerce integration.
+ */
+require get_template_directory() . '/inc/customizer.php';
+
+if ( class_exists( 'WooCommerce' ) ) {
+	require get_template_directory() . '/inc/woocommerce.php';
+}
+
+/**
  * Fallback primary navigation — shown when no "primary" menu is assigned,
  * so the header looks complete out of the box. Mirrors the launch design.
  */

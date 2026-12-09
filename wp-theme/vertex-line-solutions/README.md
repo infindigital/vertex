@@ -45,6 +45,39 @@ All colors, fonts (Kanit + Roboto) and layout come from
 `assets/css/style.css`. WordPress-content styling (post bodies, pagination,
 comments) is appended to the root `style.css`.
 
+## Customizing (no code) — Appearance → Customize
+
+A **Vertex Theme Options** panel is added to the WordPress Customizer:
+
+- **Brand & Colors** → Accent Color (buttons, links, prices and highlights
+  everywhere update live).
+- **Top Bar & Contact** → top-bar message, UAE / KSA phone, email, WhatsApp
+  number. `tel:` / WhatsApp links are generated automatically.
+- **Social Links** → Facebook, Instagram, LinkedIn (hidden if left empty).
+- **Footer & Forms** → footer copyright (year added automatically) and an
+  optional homepage contact-form shortcode.
+- **Site Identity** (built-in) → upload your logo and site icon (favicon).
+- **Menus** (built-in) → assign a menu to **Primary Menu** / **Mobile Drawer
+  Menu** to control navigation.
+
+## WooCommerce — your existing products
+
+The theme is built to show the products already in your store. Just keep
+WooCommerce active; no extra setup:
+
+- Shop, product-category, product-tag and single-product pages render inside
+  the site's layout and are **skinned to match** the design — product cards,
+  prices, buttons, sale badges, tabs, cart and checkout all use the brand
+  accent and fonts (`assets/css/woocommerce.css`).
+- The shop grid is **4 per row** (3 on tablet, 2 on mobile), full-width, no
+  sidebar — matching the homepage "Featured Products" look. To change the
+  columns or restore the sidebar, edit `inc/woocommerce.php`.
+- WooCommerce's own templates are left untouched, so **plugin updates stay
+  safe** — the theme only adjusts wrappers, columns and styling via hooks.
+- Point your menu's "Products" link at the WooCommerce **Shop** page (or your
+  product categories) and the existing homepage product cards at the matching
+  products.
+
 ## Setup notes
 
 - **Navigation** — The header shows the designed menu out of the box. To make
@@ -59,13 +92,19 @@ comments) is appended to the root `style.css`.
 - **Blog cards on the homepage** — Pull from your two most recent posts
   automatically; if there are no posts yet, two placeholder cards are shown.
 - **Contact form** — The homepage uses a lightweight demo form. To wire a real
-  one (Contact Form 7, WPForms, …), add its shortcode in the Customizer under
-  theme mod `vls_contact_shortcode`, or replace the form block in
-  `front-page.php`.
-- **WooCommerce** — The theme declares WooCommerce support. Install the plugin
-  to turn `/products/` and `/product-category/…` into real shop pages; Woo's
-  default templates will inherit this theme's styles. (This theme does not
-  bundle custom Woo templates.)
+  one (Contact Form 7, WPForms, …), paste its shortcode in **Customize → Vertex
+  Theme Options → Footer & Forms**.
+
+## File map (for developers)
+
+| Area                      | File                       |
+|---------------------------|----------------------------|
+| Customizer options + CSS  | `inc/customizer.php`       |
+| Customizer live preview   | `assets/js/customize-preview.js` |
+| WooCommerce hooks/wrappers | `inc/woocommerce.php`      |
+| WooCommerce skin          | `assets/css/woocommerce.css` |
+
+Theme options are read with `vls_opt( 'key', 'default' )`.
 
 ## Credit
 

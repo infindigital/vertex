@@ -16,9 +16,13 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
+<?php
+$vls_uae = vls_opt( 'vls_phone_uae', '+971 521535979' );
+$vls_ksa = vls_opt( 'vls_phone_ksa', '+966 581249030' );
+?>
 <div class="topbar"><div class="container">
-  <span><?php esc_html_e( 'Delivering Reliable, Certified Solutions for a Safer Workplace', 'vertex-line-solutions' ); ?></span>
-  <div class="topbar__right"><a href="tel:971521535979">UAE: +971 521535979</a><a href="tel:966581249030">KSA: +966 581249030</a></div>
+  <span><?php echo esc_html( vls_opt( 'vls_topbar_text', __( 'Delivering Reliable, Certified Solutions for a Safer Workplace', 'vertex-line-solutions' ) ) ); ?></span>
+  <div class="topbar__right"><a href="tel:<?php echo esc_attr( vls_tel( $vls_uae ) ); ?>">UAE: <?php echo esc_html( $vls_uae ); ?></a><a href="tel:<?php echo esc_attr( vls_tel( $vls_ksa ) ); ?>">KSA: <?php echo esc_html( $vls_ksa ); ?></a></div>
 </div></div>
 
 <header class="site-header"><div class="container"><div class="header-inner">
@@ -45,6 +49,6 @@
   <div class="header-right">
     <a class="header-link" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Blogs & Insights', 'vertex-line-solutions' ); ?></a>
     <a class="header-link" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><?php esc_html_e( 'Contact Us', 'vertex-line-solutions' ); ?></a>
-    <a class="phone-btn" href="tel:971521535979"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .25-1.02A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg> +971 521535979</a>
+    <a class="phone-btn" href="tel:<?php echo esc_attr( vls_tel( $vls_uae ) ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .25-1.02A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg> <?php echo esc_html( $vls_uae ); ?></a>
   </div>
 </div></div></header>
