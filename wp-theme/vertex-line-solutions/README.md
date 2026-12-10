@@ -45,6 +45,28 @@ All colors, fonts (Kanit + Roboto) and layout come from
 `assets/css/style.css`. WordPress-content styling (post bodies, pagination,
 comments) is appended to the root `style.css`.
 
+## "Only the homepage shows / menu links go nowhere"
+
+This is **not** a theme bug and no pages were deleted. A WordPress theme supplies
+the *design* and renders the *homepage* automatically (`front-page.php`); every
+other page is content that lives in WordPress, reached through a **menu**.
+
+If the built-in navigation links went to the wrong place, it was because no menu
+was assigned and the defaults used placeholder URLs. This is now fixed two ways:
+
+1. **Automatic:** when no menu is assigned, the header, mobile drawer and footer
+   links are built from **your real published Pages** (and, if WooCommerce is
+   active, a Products dropdown of your real product categories) — so they always
+   point at content that exists.
+2. **Full control (recommended):** **Appearance → Menus → Create a new menu**,
+   tick the Pages you want, set the order, then under *Menu Settings* assign it
+   to **Primary Menu** (and **Mobile Drawer Menu**). An assigned menu overrides
+   the automatic one. Do the same with **Footer Menu** if you want to control the
+   footer links.
+
+Also confirm **Settings → Reading → Your homepage displays → A static page**, and
+**Settings → Permalinks → Post name**.
+
 ## Customizing (no code) — Appearance → Customize
 
 A **Vertex Theme Options** panel is added to the WordPress Customizer:

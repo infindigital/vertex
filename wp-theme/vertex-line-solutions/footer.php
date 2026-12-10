@@ -77,20 +77,22 @@ $vls_linkedin  = vls_opt( 'vls_linkedin', 'https://www.linkedin.com/company/vert
         'link_before'    => '',
       ) );
     } else {
-      $mobile = array(
-        '/'            => __( 'Home', 'vertex-line-solutions' ),
-        '/about-us/'   => __( 'About Us', 'vertex-line-solutions' ),
-        '/products/'   => __( 'Products', 'vertex-line-solutions' ),
-        '/brands/'     => __( 'Brands', 'vertex-line-solutions' ),
-        '/partners/'   => __( 'Partners', 'vertex-line-solutions' ),
-        '/blog/'       => __( 'Blogs & Insights', 'vertex-line-solutions' ),
-        '/faq/'        => __( 'FAQ', 'vertex-line-solutions' ),
-        '/contact-us/' => __( 'Contact Us', 'vertex-line-solutions' ),
-      );
-      foreach ( $mobile as $path => $label ) {
-        printf( '<a href="%s" data-close>%s</a>', esc_url( home_url( $path ) ), esc_html( $label ) );
+      // Build from the site's real pages so every link points at content that exists.
+      printf( '<a href="%s" data-close>%s</a>', esc_url( home_url( '/' ) ), esc_html__( 'Home', 'vertex-line-solutions' ) );
+      $front_id = (int) get_option( 'page_on_front' );
+      $mobile_pages = get_pages( array(
+        'parent'      => 0,
+        'sort_column' => 'menu_order,post_title',
+        'number'      => 10,
+        'exclude'     => $front_id ? (string) $front_id : '',
+      ) );
+      foreach ( $mobile_pages as $mp ) {
+        printf( '<a href="%s" data-close>%s</a>', esc_url( get_permalink( $mp ) ), esc_html( $mp->post_title ) );
       }
-      echo '<a href="tel:971521535979" data-close>+971 521535979</a>';
+      if ( class_exists( 'WooCommerce' ) && function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
+        printf( '<a href="%s" data-close>%s</a>', esc_url( get_permalink( wc_get_page_id( 'shop' ) ) ), esc_html__( 'Products', 'vertex-line-solutions' ) );
+      }
+      printf( '<a href="tel:%s" data-close>%s</a>', esc_attr( vls_tel( $vls_uae ) ), esc_html( $vls_uae ) );
     }
     ?>
   </nav>

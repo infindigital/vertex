@@ -149,49 +149,114 @@ if ( class_exists( 'WooCommerce' ) ) {
 }
 
 /**
- * Fallback primary navigation — shown when no "primary" menu is assigned,
- * so the header looks complete out of the box. Mirrors the launch design.
+ * Resolve a path like "/about-us/" to the real page's permalink when a page
+ * with that slug exists; otherwise return the path under home_url(). This keeps
+ * the built-in links pointing at the visitor's actual pages.
+ *
+ * @param string $path e.g. "/about-us/" or "/".
+ * @return string
+ */
+function vls_resolve_url( $path ) {
+	$slug = trim( (string) $path, '/' );
+	if ( '' === $slug ) {
+		return home_url( '/' );
+	}
+	$page = get_page_by_path( $slug );
+	if ( $page ) {
+		return get_permalink( $page );
+	}
+	// WooCommerce shop handles /products/ or /shop/ when no such page exists.
+	if ( in_array( $slug, array( 'products', 'shop' ), true ) && function_exists( 'wc_get_page_id' ) ) {
+		$shop = wc_get_page_id( 'shop' );
+		if ( $shop > 0 ) {
+			return get_permalink( $shop );
+		}
+	}
+	return home_url( '/' . $slug . '/' );
+}
+
+/**
+ * Fallback primary navigation — shown when no "primary" menu is assigned.
+ * Builds from the site's REAL published pages (and WooCommerce product
+ * categories) so every link points at content that exists. Assign a menu at
+ * Appearance → Menus → "Primary Menu" to control this fully.
  */
 function vls_primary_fallback() {
-	$cats = array(
-		'/product-category/chemicals-paints-and-sealants/'      => __( 'Chemicals, Paints & Sealants', 'vertex-line-solutions' ),
-		'/product-category/construction-and-nfrastructure/'     => __( 'Construction & Infrastructure', 'vertex-line-solutions' ),
-		'/product-category/electrical-and-power-solution/'      => __( 'Electrical & Power Solution', 'vertex-line-solutions' ),
-		'/product-category/industrial-tools-and-equipments/'    => __( 'Industrial Tools & Equipments', 'vertex-line-solutions' ),
-		'/product-category/roads-and-safety-management/'        => __( 'Roads & Safety Management', 'vertex-line-solutions' ),
-		'/product-category/ppe-suppliers-jubail-saudi-arabia/'  => __( 'Safety & PPE products', 'vertex-line-solutions' ),
-		'/products/'                                            => __( 'All Products', 'vertex-line-solutions' ),
-		'/brands/'                                              => __( 'Brands', 'vertex-line-solutions' ),
-		'/partners/'                                            => __( 'Partners', 'vertex-line-solutions' ),
-	);
-
 	echo '<ul class="main-nav">';
-	printf( '<li><a href="%s" style="color:var(--accent)">%s</a></li>', esc_url( home_url( '/' ) ), esc_html__( 'Home', 'vertex-line-solutions' ) );
-	printf( '<li><a href="%s">%s</a></li>', esc_url( home_url( '/about-us/' ) ), esc_html__( 'About Us', 'vertex-line-solutions' ) );
 
-	echo '<li class="has-sub">';
+	// Home.
 	printf(
-		'<a href="%s">%s <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>',
-		esc_url( home_url( '/products/' ) ),
-		esc_html__( 'Products', 'vertex-line-solutions' )
+		'<li class="%s"><a href="%s"%s>%s</a></li>',
+		is_front_page() ? 'current-menu-item' : '',
+		esc_url( home_url( '/' ) ),
+		is_front_page() ? ' style="color:var(--accent)"' : '',
+		esc_html__( 'Home', 'vertex-line-solutions' )
 	);
-	echo '<ul class="submenu">';
-	foreach ( $cats as $path => $label ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( home_url( $path ) ), esc_html( $label ) );
+
+	$woo       = class_exists( 'WooCommerce' );
+	$front_id  = (int) get_option( 'page_on_front' );
+	$skip_ids  = $front_id ? array( $front_id ) : array();
+
+	// Real top-level published pages (tidy cap for the bar).
+	$pages = get_pages( array(
+		'parent'      => 0,
+		'sort_column' => 'menu_order,post_title',
+		'number'      => 8,
+		'exclude'     => implode( ',', $skip_ids ),
+	) );
+
+	foreach ( $pages as $p ) {
+		// If WooCommerce is active, let the Products dropdown below own the shop link.
+		if ( $woo && in_array( strtolower( $p->post_title ), array( 'products', 'shop', 'store' ), true ) ) {
+			continue;
+		}
+		printf(
+			'<li class="%s"><a href="%s">%s</a></li>',
+			is_page( $p->ID ) ? 'current-menu-item' : '',
+			esc_url( get_permalink( $p ) ),
+			esc_html( $p->post_title )
+		);
 	}
-	echo '</ul></li>';
+
+	// Products dropdown from real WooCommerce product categories.
+	if ( $woo ) {
+		$shop_url = function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0
+			? get_permalink( wc_get_page_id( 'shop' ) )
+			: home_url( '/shop/' );
+		echo '<li class="has-sub">';
+		printf(
+			'<a href="%s">%s <svg class="caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></a>',
+			esc_url( $shop_url ),
+			esc_html__( 'Products', 'vertex-line-solutions' )
+		);
+		$terms = get_terms( array(
+			'taxonomy'   => 'product_cat',
+			'hide_empty' => false,
+			'number'     => 12,
+			'parent'     => 0,
+		) );
+		if ( ! is_wp_error( $terms ) && $terms ) {
+			echo '<ul class="submenu">';
+			foreach ( $terms as $t ) {
+				printf( '<li><a href="%s">%s</a></li>', esc_url( get_term_link( $t ) ), esc_html( $t->name ) );
+			}
+			echo '</ul>';
+		}
+		echo '</li>';
+	}
+
 	echo '</ul>';
 }
 
 /**
- * Fallback footer/drawer link list.
+ * Fallback footer/drawer link list — resolves each path to a real page.
  *
  * @param array $items Map of path => label.
  */
 function vls_link_list( $items ) {
 	echo '<ul>';
 	foreach ( $items as $path => $label ) {
-		printf( '<li><a href="%s">%s</a></li>', esc_url( home_url( $path ) ), esc_html( $label ) );
+		printf( '<li><a href="%s">%s</a></li>', esc_url( vls_resolve_url( $path ) ), esc_html( $label ) );
 	}
 	echo '</ul>';
 }

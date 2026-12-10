@@ -47,8 +47,8 @@ $vls_ksa = vls_opt( 'vls_phone_ksa', '+966 581249030' );
     <?php endif; ?>
   </a>
   <div class="header-right">
-    <a class="header-link" href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Blogs & Insights', 'vertex-line-solutions' ); ?></a>
-    <a class="header-link" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>"><?php esc_html_e( 'Contact Us', 'vertex-line-solutions' ); ?></a>
+    <a class="header-link" href="<?php echo esc_url( vls_resolve_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Blogs & Insights', 'vertex-line-solutions' ); ?></a>
+    <a class="header-link" href="<?php echo esc_url( vls_resolve_url( '/contact-us/' ) ); ?>"><?php esc_html_e( 'Contact Us', 'vertex-line-solutions' ); ?></a>
     <a class="phone-btn" href="tel:<?php echo esc_attr( vls_tel( $vls_uae ) ); ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57a1 1 0 0 0-1.02.24l-2.2 2.2a15.07 15.07 0 0 1-6.6-6.6l2.2-2.2a1 1 0 0 0 .25-1.02A11.36 11.36 0 0 1 8.5 4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3.5a1 1 0 0 0-1-1z"/></svg> <?php echo esc_html( $vls_uae ); ?></a>
   </div>
 </div></div></header>
