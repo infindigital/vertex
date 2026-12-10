@@ -89,6 +89,12 @@ WooCommerce active; no extra setup:
 - **Pages** — Create pages with these slugs so the links work:
   `about-us`, `products`, `brands`, `partners`, `contact-us`, `faq`,
   `terms-of-use`, `store-location`, `our-stores`, and a Posts page `blog`.
+- **About Us page** — The theme ships a designed **About Us** page template
+  (page hero + breadcrumb, intro with image, Our Commitment, Vision/Mission,
+  partners). Create a Page titled "About Us" and set **Page Attributes →
+  Template → "About Us"**. Leave the page body empty to use the designed intro
+  text, or add your own content (it replaces the intro paragraphs). Set a
+  Featured Image to swap the intro photo (falls back to the bundled image).
 - **Blog cards on the homepage** — Pull from your two most recent posts
   automatically; if there are no posts yet, two placeholder cards are shown.
 - **Contact form** — The homepage uses a lightweight demo form. To wire a real
