@@ -124,13 +124,13 @@ ul{margin:0;padding:0;list-style:none;}
    ============================================================ */
 .hero{
   position:relative;background:#241f1b;overflow:hidden;
-  min-height:100vh;display:flex;align-items:center;
+  min-height:820px;display:flex;align-items:center;
 }
 .hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
 .hero-overlay{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(18,15,12,.30) 0%,rgba(18,15,12,.26) 100%);transition:opacity .55s ease;}
 .hero.hero--light .hero-overlay{opacity:0;}
 .hero .container{position:relative;z-index:2;}
-.hero-content{max-width:700px;padding:80px 0;display:grid;}
+.hero-content{max-width:780px;padding:80px 0;display:grid;}
 .hero-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s ease;pointer-events:none;}
 .hero-slide.is-active{opacity:1;visibility:visible;pointer-events:auto;}
 .hero-slide__inner{position:relative;z-index:2;}
@@ -154,6 +154,9 @@ ul{margin:0;padding:0;list-style:none;}
 }
 .hero-slide--card .hero-slide__inner h1{color:#4d5466;text-shadow:none;max-width:330px;}
 .hero-slide--card .hero-slide__inner p{color:#000;}
+/* On the beige card slide the CTA is slate, not orange (matches live) */
+.hero-slide--card .hero-slide__inner .btn{background:#4d5466;}
+.hero-slide--card .hero-slide__inner .btn:hover{background:#3b414f;box-shadow:0 10px 22px rgba(77,84,102,.3);}
 /* 3D worker figure (shown only on the PPE card slide) */
 .hero-figure{
   position:absolute;z-index:3;right:25%;top:50%;height:76%;width:auto;max-width:none;
@@ -171,7 +174,7 @@ ul{margin:0;padding:0;list-style:none;}
 .hero h1{
   font-family:'Kanit',sans-serif;text-transform:uppercase;
   font-size:64px;line-height:64px;font-weight:500;letter-spacing:-1.6px;color:#fff;
-  margin:0 0 26px;text-shadow:0 2px 18px rgba(0,0,0,.32);max-width:560px;
+  margin:0 0 26px;text-shadow:0 2px 18px rgba(0,0,0,.32);max-width:780px;
 }
 .hero p{
   font-family:'Roboto',sans-serif;font-size:18px;font-weight:400;line-height:26px;
@@ -190,13 +193,12 @@ ul{margin:0;padding:0;list-style:none;}
 .hero.hero--light .hero-dots button{border-color:rgba(70,68,76,.55);}
 .hero.hero--light .hero-dots button.is-active{background:var(--accent);border-color:var(--accent);}
 .hero-nav{
-  position:absolute;right:40px;bottom:36px;z-index:3;display:flex;gap:16px;align-items:center;
-  font-size:13px;font-weight:600;letter-spacing:2px;color:#f0ddc5;text-transform:uppercase;transition:color .3s ease;
+  position:absolute;right:90px;bottom:34px;z-index:4;display:flex;gap:14px;align-items:center;
+  font-family:'Kanit',sans-serif;font-size:30px;font-weight:400;letter-spacing:0;color:#f0ecdb;text-transform:uppercase;transition:color .3s ease;
 }
-.hero-nav button{background:none;border:none;color:inherit;font:inherit;letter-spacing:2px;padding:4px;cursor:pointer;}
+.hero-nav button{background:none;border:none;color:inherit;font:inherit;letter-spacing:0;padding:2px;cursor:pointer;line-height:1;text-transform:uppercase;}
 .hero-nav button:hover{color:var(--accent);}
-.hero-nav .sep{opacity:.5;}
-.hero.hero--light .hero-nav{color:#4c4b53;}
+.hero-nav .sep{color:var(--accent);opacity:1;}
 
 /* ============================================================
    FEATURE BAR
