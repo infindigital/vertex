@@ -47,6 +47,7 @@ function vls_darken( $hex, $percent ) {
 function vls_defaults() {
 	return array(
 		'vls_accent_color'     => '#FF902D',
+		'vls_show_topbar'      => false,
 		'vls_topbar_text'      => __( 'Delivering Reliable, Certified Solutions for a Safer Workplace', 'vertex-line-solutions' ),
 		'vls_phone_uae'        => '+971 521535979',
 		'vls_phone_ksa'        => '+966 581249030',
@@ -98,6 +99,16 @@ function vls_customize_register( $wp_customize ) {
 	$wp_customize->add_section( 'vls_contact', array(
 		'title' => __( 'Top Bar & Contact', 'vertex-line-solutions' ),
 		'panel' => 'vls_panel',
+	) );
+	$wp_customize->add_setting( 'vls_show_topbar', array(
+		'default'           => $d['vls_show_topbar'],
+		'sanitize_callback' => 'wp_validate_boolean',
+	) );
+	$wp_customize->add_control( 'vls_show_topbar', array(
+		'label'       => __( 'Show top bar', 'vertex-line-solutions' ),
+		'description' => __( 'Off matches the live site (header at the very top). Turn on for the message + phone bar above the header.', 'vertex-line-solutions' ),
+		'section'     => 'vls_contact',
+		'type'        => 'checkbox',
 	) );
 	$fields = array(
 		'vls_topbar_text' => array( __( 'Top bar message', 'vertex-line-solutions' ), 'sanitize_text_field' ),

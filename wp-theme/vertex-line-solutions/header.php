@@ -20,10 +20,12 @@
 $vls_uae = vls_opt( 'vls_phone_uae', '+971 521535979' );
 $vls_ksa = vls_opt( 'vls_phone_ksa', '+966 581249030' );
 ?>
+<?php if ( vls_opt( 'vls_show_topbar', false ) ) : ?>
 <div class="topbar"><div class="container">
   <span><?php echo esc_html( vls_opt( 'vls_topbar_text', __( 'Delivering Reliable, Certified Solutions for a Safer Workplace', 'vertex-line-solutions' ) ) ); ?></span>
   <div class="topbar__right"><a href="tel:<?php echo esc_attr( vls_tel( $vls_uae ) ); ?>">UAE: <?php echo esc_html( $vls_uae ); ?></a><a href="tel:<?php echo esc_attr( vls_tel( $vls_ksa ) ); ?>">KSA: <?php echo esc_html( $vls_ksa ); ?></a></div>
 </div></div>
+<?php endif; ?>
 
 <header class="site-header"><div class="container"><div class="header-inner">
   <div class="header-left">
