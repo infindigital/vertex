@@ -117,6 +117,12 @@ WooCommerce active; no extra setup:
   Template → "About Us"**. Leave the page body empty to use the designed intro
   text, or add your own content (it replaces the intro paragraphs). Set a
   Featured Image to swap the intro photo (falls back to the bundled image).
+- **Contact Us page** — The theme ships a designed **Contact Us** page template
+  (page hero + breadcrumb, Phone/Email/Address cards, "Locate US" map, and a
+  "Support Customer" form). Create a Page titled "Contact Us" and set **Page
+  Attributes → Template → "Contact Us"**. Phone numbers and email are pulled
+  from Appearance → Customize → Vertex Theme Options; the form honors the
+  contact-form shortcode setting (Contact Form 7, WPForms, …) if one is set.
 - **Blog cards on the homepage** — Pull from your two most recent posts
   automatically; if there are no posts yet, two placeholder cards are shown.
 - **Contact form** — The homepage uses a lightweight demo form. To wire a real
